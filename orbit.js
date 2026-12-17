@@ -5,6 +5,12 @@
   stage.innerHTML = `
     <style>
     #orbit-stage{position:relative;margin:24px 0;background:#061327;color:#edfaff;border-radius:22px;overflow:hidden;text-align:left;font:14px/1.45 system-ui}
+    .orbit-dock{position:fixed;right:clamp(12px,3vw,36px);bottom:calc(var(--player-height,76px) + 12px);width:clamp(180px,26vw,320px);z-index:8;pointer-events:none;visibility:hidden;opacity:0;transform:translate(34px,-22px) scale(.85);transform-origin:right bottom;background:#061327;color:#eff9ff;border:1px solid #496785;border-radius:12px;overflow:hidden;box-shadow:0 10px 32px #0005;transition:transform .36s ease-in,opacity .30s ease-in,visibility 0s linear .36s}
+    .orbit-dock[data-visible]{visibility:visible;opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.7,.24,1),opacity .24s ease-out}
+    .orbit-dock canvas{display:block;width:100%;height:auto;max-height:24svh;object-fit:contain}
+    .orbit-dock figcaption{font:600 11px system-ui;padding:6px 9px}
+    @media(max-width:700px){.orbit-dock{width:min(46vw,178px)}}
+    @media(prefers-reduced-motion:reduce){.orbit-dock,.orbit-dock[data-visible]{transition:none;transform:none}}
     #orbit-stage canvas{display:block;width:100%;height:clamp(285px,39vw,470px)}
     #orbit-stage .legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 16px 0}
     #orbit-stage .legend-row{display:flex;flex-direction:column;gap:3px;text-align:left;font:600 13px/1.3 system-ui;color:#dff1ff;background:#0d2036;border:1px solid #63819a;border-radius:8px;padding:9px 11px;min-height:40px;cursor:pointer}
@@ -75,6 +81,21 @@
     </figure>
     <div class="readout"><div aria-live="polite"></div><small>Illustrated simulation · Distances and time compressed · No live telemetry</small></div>`;
   const canvas = stage.querySelector("canvas"), c = canvas.getContext("2d");
+  const dock = document.createElement("figure");
+  dock.className = "orbit-dock";
+  dock.setAttribute("aria-hidden", "true");
+  const dockCanvas = document.createElement("canvas");
+  const dockCaption = document.createElement("figcaption");
+  const dockContext = dockCanvas.getContext("2d");
+  dockCanvas.width = 640;
+  dock.append(dockCanvas, dockCaption);
+  document.body.append(dock);
+  const player = document.getElementById("player");
+  if (player && "ResizeObserver" in window) {
+    new ResizeObserver(() => dock.style.setProperty("--player-height", player.offsetHeight + "px")).observe(player);
+  }
+  let narrating = false;
+  let dockVisible = false;
   const buttons = [...stage.querySelectorAll("[data-chapter]")];
   const motionButton = stage.querySelector(".motion");
   const scrub = stage.querySelector("[data-scrub]");
@@ -188,7 +209,7 @@
       }
     });
   }
-  function draw() {
+  function drawScene() {
     const w=width,h=height, r=Math.min(w*.145,h*.27),x=w*.44,y=h*.53;
     c.fillStyle="#061327"; c.fillRect(0,0,w,h);
     halo(w*.72,h*.28,w*.57,"#153d62"); halo(w*.2,h*.9,w*.42,"#173953");
@@ -232,6 +253,19 @@
     c.font="600 11px ui-monospace,monospace"; c.textAlign="center"; c.fillStyle="#cbecff";
     c.fillText("EARTH",x,y+r+21); c.fillText("MOON",mx,my-r*.31-11);
   }
+  function draw() {
+    if (!width || !height) return;
+    drawScene();
+    if (!dockVisible || !dockContext) return;
+    const dockHeight = Math.max(1, Math.round(dockCanvas.width * height / width));
+    if (dockCanvas.height !== dockHeight) dockCanvas.height = dockHeight;
+    dockContext.drawImage(canvas, 0, 0, dockCanvas.width, dockCanvas.height);
+  }
+  function updateDock() {
+    dockVisible = narrating && !visible;
+    dock.toggleAttribute("data-visible", dockVisible);
+    refresh();
+  }
   function tick(now) {
     if (last && now-last<32) { frame=requestAnimationFrame(tick); return; }
     if (last) time+=Math.min(.08,(now-last)/1000);
@@ -241,11 +275,12 @@
     cancelAnimationFrame(frame); last=0;
     motionButton.textContent=running?"Pause":"Play";
     motionButton.setAttribute("aria-label",motionButton.textContent+" orbital motion");
-    if (visible && running && !document.hidden) frame=requestAnimationFrame(tick);
+    if ((visible || dockVisible) && width && running && !document.hidden) frame=requestAnimationFrame(tick);
     else if(width) draw();
   }
   function select(i) {
     chapter=i;
+    dockCaption.textContent = buttons[i].querySelector("b").textContent + " · Illustrated simulation";
     buttons.forEach((button,k)=>button.setAttribute("aria-pressed",String(i===k)));
     stage.querySelector("[aria-live]").textContent=notes[i];
     if(width) draw();
@@ -330,6 +365,10 @@
     return audio ? !audio.paused : false;
   }
   if (audio) {
+    audio.addEventListener("playing", () => { narrating = true; updateDock(); });
+    for (const event of ["pause", "ended", "error"]) {
+      audio.addEventListener(event, () => { narrating = false; updateDock(); });
+    }
     audio.addEventListener("timeupdate", () => syncTo(audio.currentTime, Number.isFinite(audio.duration) ? audio.duration : 0));
     audio.addEventListener("loadedmetadata", () => syncTo(audio.currentTime, audio.duration));
     audio.addEventListener("ended", () => syncTo(audio.currentTime, audio.duration));
@@ -370,7 +409,12 @@
     const ratio=Math.min(devicePixelRatio,2);
     canvas.width=width*ratio;canvas.height=height*ratio;c.setTransform(ratio,0,0,ratio,0,0); draw();
   }).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(stage);
+  if ("IntersectionObserver" in window) {
+    // Measure the native illustration, so the legend or its footer cannot keep it parked.
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateDock()}).observe(canvas);
+  } else {
+    visible = true;
+  }
   document.addEventListener("visibilitychange",refresh);
   select(0);refresh();
 })();
