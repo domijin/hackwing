@@ -32,6 +32,7 @@ if (document.body.dataset.audioReady === "true") {
     steps.forEach((step, i) => {
       step.classList.toggle("active", i === index);
       step.setAttribute("aria-current", String(i === index));
+      step.querySelector("[data-tour-step]")?.setAttribute("aria-current", String(i === index));
     });
     if (index >= 0) {
       const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,6 +78,12 @@ if (document.body.dataset.audioReady === "true") {
   }
 
   steps.forEach(step => {
+    const button = step.querySelector("[data-tour-step]");
+    if (button) {
+      button.hidden = false;
+      button.addEventListener("click", () => play(Number(step.dataset.start)));
+      return;
+    }
     step.setAttribute("role", "button");
     step.tabIndex = 0;
     step.addEventListener("click", () => play(Number(step.dataset.start)));

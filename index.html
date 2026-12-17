@@ -53,6 +53,19 @@ section{padding:clamp(30px,5vw,66px) 0;border-top:1px solid var(--line);scroll-m
 .step.active h3{color:var(--accent)}[data-start][role=button]{cursor:pointer}
 article p{margin-top:8px}.card p,.step p,.muted,li{font-size:15px;color:var(--dim)}
 .cards article{display:flex;flex-direction:column;align-items:start;gap:10px}.cards .pill{margin-top:auto}
+#tour>.step{display:inline-block;margin-bottom:14px}
+.feature-card{scroll-margin:16px}
+.feature-card.active{border-color:var(--accent);background:var(--wash)}
+.feature-card .step-value{margin:0;color:var(--text);font-weight:600}
+.feature-list{margin:0;padding-left:20px}
+.feature-list li+li{margin-top:6px}
+.feature-card [data-tour-step]{background:transparent;border-color:var(--line);color:var(--accent);padding:5px 9px}
+.feature-card [data-tour-step][hidden]{display:none}
+.tour-dock{position:fixed;right:clamp(12px,3vw,36px);bottom:calc(var(--tour-player-height,64px) + 12px);width:clamp(170px,24vw,300px);z-index:4;pointer-events:none;visibility:hidden;opacity:0;transform:translate(34px,-22px) scale(.85);transform-origin:right bottom;box-shadow:0 10px 32px #0003;transition:transform .36s ease-in,opacity .3s ease-in,visibility 0s linear .36s}
+.tour-dock[data-visible]{visibility:visible;opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.7,.24,1),opacity .24s ease-out}
+.tour-dock .scene{max-height:28svh;object-fit:contain}
+@media(max-width:700px){.tour-dock{width:min(45vw,178px);right:12px}.tour-dock .scene{max-height:21svh}}
+@media(prefers-reduced-motion:reduce){.tour-dock,.tour-dock[data-visible]{transition:none;transform:none}}
 .proof{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:8px 0}
 details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
 #agents{display:grid;grid-template-columns:1fr 1fr;gap:22px}#join{scroll-margin-top:14px}
@@ -185,17 +198,43 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <circle cx="83" cy="16" r="2" fill="#a7eed2"/><circle cx="63" cy="104" r="2" fill="#a7eed2"/><circle cx="173" cy="112" r="2" fill="#a7eed2"/>
 </svg>
 </a>
-<section id="tour" aria-label="Tour chapters">
-<div class="steps"><article class="step" data-start="0.0"><h3>Overview</h3></article>
-<article class="step" data-start="5.63"><h3>Get in</h3></article>
-<article class="step" data-start="13.23"><h3>Build</h3></article>
-<article class="step" data-start="24.09"><h3>Showcase</h3></article>
-</div></section>
-<section><h2>From kickoff to showcase</h2>
+<section id="tour" aria-labelledby="journey-title">
+<h2 id="journey-title">From kickoff to showcase</h2>
+<article class="step" data-start="0.0"><h3>Overview</h3></article>
 <div class="cards">
-<article class="card"><h3>Get in</h3><p>Check event fit and track approval.</p><span class="pill">Physical AI approved</span></article>
-<article class="card"><h3>Prep</h3><p>Review rules and agree who’s building what.</p><span class="pill">Fit 8/10</span></article>
-<article class="card"><h3>Prove it</h3><p>Share your demo, code, and results.</p><a class="pill" href="./showcase/">New Atlantis #6</a></article>
+<article class="card feature-card" data-start="5.63">
+<h3>Get in</h3>
+<p class="step-value">Choose an event with confidence and keep track of approval.</p>
+<ul class="feature-list">
+<li>Check event fit against your interests and the available tracks.</li>
+<li>Keep registration status and the event date together.</li>
+<li>Flag access details you still need to confirm.</li>
+</ul>
+<button type="button" data-tour-step hidden aria-label="Play Get in chapter">Play chapter</button>
+<span class="pill">Physical AI Hack registration approved</span>
+</article>
+<article class="card feature-card" data-start="13.23">
+<h3>Build</h3>
+<p class="step-value">Spend kickoff building with your team.</p>
+<ul class="feature-list">
+<li>Skim the event page, rules, and available video frames in one evidence-labeled brief.</li>
+<li>Spot team, venue, and judging questions that still need answers.</li>
+<li>Decide what to check and what to build first.</li>
+</ul>
+<button type="button" data-tour-step hidden aria-label="Play Build chapter">Play chapter</button>
+<a class="pill" href="#proof">Physical AI Hack Intel · Fit 8/10</a>
+</article>
+<article class="card feature-card" data-start="24.09">
+<h3>Showcase</h3>
+<p class="step-value">Give people a clear record of what your team built.</p>
+<ul class="feature-list">
+<li>Collect your demo, code, and results in one shareable page.</li>
+<li>Tell the story in narrated chapters alongside the team’s own artifacts.</li>
+<li>Explore the New Atlantis result in an illustrated orbital gallery.</li>
+</ul>
+<button type="button" data-tour-step hidden aria-label="Play Showcase chapter">Play chapter</button>
+<a class="pill" href="./showcase/">New Atlantis showcase ↗</a>
+</article>
 </div></section>
 <section id="proof"><h2>Intel &amp; Showcase</h2>
 <article class="card proof"><strong>Physical AI Hack Intel</strong><span>Registration approved · Jan 16 event</span>
@@ -222,7 +261,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <button id="playBtn" type="button">Play tour</button><small>TTS</small><progress aria-label="Tour progress" value="0" max="1"></progress><span id="ptime"></span>
 </div></div>
 <audio id="audio" data-src="./demo-tour/hackwing-tour.mp3?v=787ab75237f8" preload="none"></audio>
-<script src="./player.js?v=2ae7c57f7478" defer></script>
+<script src="./player.js?v=eb4985986f42" defer></script>
 <script>
 const workbench = document.querySelector(".workbench");
 const storyControls = workbench.querySelector(".story-bar");
@@ -231,9 +270,53 @@ const motionButton = storyControls.querySelector("[data-motion]");
 const sceneCaption = document.getElementById("scene-caption");
 const captions = (workbench.dataset.captions || "").split("|");
 const stageMap = (workbench.dataset.stageMap || "").split(",").map(Number);
+let dock;
+
+window.hackwingOnReady = ({audio}) => {
+  if (!("IntersectionObserver" in window)) return;
+  const scene = workbench.querySelector(".scene").cloneNode(true);
+  // The dock is decorative. Give its SVG definitions independent IDs.
+  scene.removeAttribute("aria-labelledby");
+  scene.querySelectorAll("[id]").forEach(node => { node.id = "dock-" + node.id; });
+  scene.querySelectorAll("[fill]").forEach(node => {
+    const fill = node.getAttribute("fill");
+    if (fill.startsWith("url(#")) node.setAttribute("fill", fill.replace("url(#", "url(#dock-"));
+  });
+  dock = document.createElement("div");
+  dock.className = "workbench tour-dock";
+  dock.dataset.stage = workbench.dataset.stage;
+  dock.setAttribute("aria-hidden", "true");
+  dock.append(scene);
+  document.body.append(dock);
+
+  const player = document.getElementById("player");
+  let nativeVisible = true;
+  let narrating = false;
+  function updateDock() {
+    dock.toggleAttribute("data-visible", narrating && !nativeVisible);
+    dock.toggleAttribute("data-paused",
+      !narrating || nativeVisible || workbench.hasAttribute("data-paused"));
+  }
+  new IntersectionObserver(([entry]) => {
+    nativeVisible = entry.isIntersecting;
+    updateDock();
+  }).observe(workbench);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      dock.style.setProperty("--tour-player-height", player.offsetHeight + "px");
+    }).observe(player);
+  }
+  audio.addEventListener("playing", () => { narrating = true; updateDock(); });
+  for (const event of ["pause", "ended", "error"]) {
+    audio.addEventListener(event, () => { narrating = false; updateDock(); });
+  }
+  motionButton.addEventListener("click", updateDock);
+  updateDock();
+};
 
 function setStage(index) {
   workbench.dataset.stage = index;
+  if (dock) dock.dataset.stage = index;
   chapterButtons.forEach((chapter, i) => chapter.setAttribute("aria-pressed", String(i === index)));
   if (captions[index]) sceneCaption.textContent = captions[index];
 }
