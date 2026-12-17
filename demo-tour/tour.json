@@ -12,25 +12,25 @@
     {
       "id": "hook",
       "heading": "Overview",
-      "narration": "HackWing is your agentic hackathon co-pilot. You build, your agent handles the rest.",
+      "narration": "Your agentic hackathon co-pilot. Arrive ahead of the game. Leave with proof.",
       "duration": 5.63
     },
     {
       "id": "before",
       "heading": "Get in",
-      "narration": "It finds hackathons that fit you, registers you, and watches approval, so you never miss the room, the Discord, or the deadline.",
+      "narration": "At Physical AI Hack, the maker tracked approval and kept the event on the calendar. Here’s what he still needed to check.",
       "duration": 7.6
     },
     {
       "id": "prep",
       "heading": "Build",
-      "narration": "Before demo day, GPT-6.3 Astra reads the event page, its video frames, and the rules, then briefs you on fit, gaps, team needs, and what to build first.",
+      "narration": "The Astra brief flagged gaps in the team plan, rules, and judging. It sampled four video frames. The brief used no audio.",
       "duration": 10.86
     },
     {
       "id": "after",
       "heading": "Showcase",
-      "narration": "During the event, HackWing tracks changes that matter. Afterward, it turns your repo, demo, and story into a verified, narrated showcase.",
+      "narration": "New Atlantis finished sixth of a hundred and twenty-eight. Explore their narrated showcase, with an illustrated solar system and links to the team’s work.",
       "duration": 9.2
     }
   ],
