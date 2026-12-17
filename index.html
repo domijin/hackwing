@@ -59,8 +59,9 @@ article p{margin-top:8px}.card p,.step p,.muted,li{font-size:15px;color:var(--di
 .feature-card .step-value{margin:0;color:var(--text);font-weight:600}
 .feature-list{margin:0;padding-left:20px}
 .feature-list li+li{margin-top:6px}
-.feature-card [data-tour-step]{background:transparent;border-color:var(--line);color:var(--accent);padding:5px 9px}
-.feature-card [data-tour-step][hidden]{display:none}
+body[data-audio-ready=true] .feature-card{cursor:pointer}
+.feature-card [data-tour-step]{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;text-align:left}
+.feature-card [data-tour-step]:disabled{cursor:inherit}
 .tour-dock{position:fixed;right:clamp(12px,3vw,36px);bottom:calc(var(--tour-player-height,64px) + 12px);width:clamp(170px,24vw,300px);z-index:4;pointer-events:none;visibility:hidden;opacity:0;transform:translate(34px,-22px) scale(.85);transform-origin:right bottom;box-shadow:0 10px 32px #0003;transition:transform .36s ease-in,opacity .3s ease-in,visibility 0s linear .36s}
 .tour-dock[data-visible]{visibility:visible;opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.7,.24,1),opacity .24s ease-out}
 .tour-dock .scene{max-height:28svh;object-fit:contain}
@@ -82,7 +83,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 </style></head>
 <body data-audio-ready="true">
 <header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19C9 10 4 13 2 5c5 1 8 3 10 7 2-4 5-6 10-7-2 8-7 5-10 14Z"/><path d="M12 12v7"/></svg>HackWing <small>by Meetwing</small></div>
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19C9 10 4 13 2 5c5 1 8 3 10 7 2-4 5-6 10-7-2 8-7 5-10 14Z"/><path d="M12 12v7"/></svg>HackWing <small>by MeetWing</small></div>
 <nav aria-label="Main"><a href="#tour">Tour</a><a href="#proof">Intel</a><a class="gallery-nav" href="./showcase/">Showcase ↗</a><a href="#agents">Access</a></nav>
 <a class="cta" href="#join">Join waitlist</a>
 </div></header>
@@ -204,36 +205,33 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <article class="step" data-start="0.0"><h3>Overview</h3></article>
 <div class="cards">
 <article class="card feature-card" data-start="5.63">
-<h3>Get in</h3>
+<h3><button type="button" data-tour-step disabled>Get in</button></h3>
 <p class="step-value">Choose an event with confidence and keep track of approval.</p>
 <ul class="feature-list">
 <li>Check event fit against your interests and the available tracks.</li>
 <li>Keep registration status and the event date together.</li>
 <li>Flag access details you still need to confirm.</li>
 </ul>
-<button type="button" data-tour-step hidden aria-label="Play Get in chapter">Play chapter</button>
 <span class="pill">Physical AI Hack registration approved</span>
 </article>
 <article class="card feature-card" data-start="13.23">
-<h3>Build</h3>
+<h3><button type="button" data-tour-step disabled>Build</button></h3>
 <p class="step-value">Spend kickoff building with your team.</p>
 <ul class="feature-list">
 <li>Skim the event page, rules, and available video frames in one evidence-labeled brief.</li>
 <li>Spot team, venue, and judging questions that still need answers.</li>
 <li>Decide what to check and what to build first.</li>
 </ul>
-<button type="button" data-tour-step hidden aria-label="Play Build chapter">Play chapter</button>
 <a class="pill" href="#proof">Physical AI Hack Intel · Fit 8/10</a>
 </article>
 <article class="card feature-card" data-start="24.09">
-<h3>Showcase</h3>
+<h3><button type="button" data-tour-step disabled>Showcase</button></h3>
 <p class="step-value">Give people a clear record of what your team built.</p>
 <ul class="feature-list">
 <li>Collect your demo, code, and results in one shareable page.</li>
 <li>Tell the story in narrated chapters alongside the team’s own artifacts.</li>
 <li>Explore the New Atlantis result in an illustrated orbital gallery.</li>
 </ul>
-<button type="button" data-tour-step hidden aria-label="Play Showcase chapter">Play chapter</button>
 <a class="pill" href="./showcase/">New Atlantis showcase ↗</a>
 </article>
 </div></section>
@@ -252,7 +250,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <input name="src" type="hidden" value="hackwing">
 <div hidden><input name="website" type="text" autocomplete="off" tabindex="-1" aria-label="Leave this field empty"></div>
 <button class="cta" type="submit">Join the waitlist</button>
-<p class="hint">Emails only about HackWing. Meetwing handles confirmation.</p>
+<p class="hint">Emails only about HackWing. MeetWing handles confirmation.</p>
 <p class="waitlist-status" id="waitlist-status" role="status"></p>
 </form>
 </section>
@@ -262,7 +260,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <button id="playBtn" type="button">Play tour</button><small>TTS</small><progress aria-label="Tour progress" value="0" max="1"></progress><span id="ptime"></span>
 </div></div>
 <audio id="audio" data-src="./demo-tour/hackwing-tour.mp3?v=230d5224f720" preload="none"></audio>
-<script src="./player.js?v=eb4985986f42" defer></script>
+<script src="./player.js?v=2bd9d5059b85" defer></script>
 <script>
 const workbench = document.querySelector(".workbench");
 const storyControls = workbench.querySelector(".story-bar");

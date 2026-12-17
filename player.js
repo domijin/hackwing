@@ -80,8 +80,14 @@ if (document.body.dataset.audioReady === "true") {
   steps.forEach(step => {
     const button = step.querySelector("[data-tour-step]");
     if (button) {
-      button.hidden = false;
-      button.addEventListener("click", () => play(Number(step.dataset.start)));
+      // The heading supplies native keyboard activation, while links in the
+      // landing card keep their own actions.
+      button.disabled = false;
+      step.addEventListener("click", event => {
+        if (!event.defaultPrevented && !event.target.closest("a[href]")) {
+          play(Number(step.dataset.start));
+        }
+      });
       return;
     }
     step.setAttribute("role", "button");
