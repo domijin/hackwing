@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Atlantis: We Lost the Fleet and Nearly Doubled Our Value — HackWing Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3e8;--surface:#fffbf2;--surface-alt:#eee7d9;--text:#24271f;--dim:#54594e;--border:#d7cebc;--accent:#14594f;--on-accent:#fff;--accent-soft:#e1eee5;--navy:#101d30;--serif:"Source Serif 4",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.25em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.shell,.hwrap,.pwrap{width:min(1200px,calc(100% - clamp(32px,8vw,112px)));margin-inline:auto}
+header{border-bottom:1px solid var(--border)}
+.hwrap{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:15px}
+.wordmark{font:600 24px/1.2 var(--serif)}.wordmark a{color:inherit;text-decoration:none}
+.wordmark span{font:650 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-left:12px}
+.counts,.kicker,.eyebrow{font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.intro{padding-block:clamp(32px,6vw,82px) clamp(24px,4vw,48px)}
+.kicker,.eyebrow{margin:0 0 12px}
+h1{font:600 clamp(41px,7.7vw,108px)/.98 var(--serif);letter-spacing:-.055em;margin:0}
+.subtitle{display:block;font-size:.53em;line-height:1.12;letter-spacing:-.035em;margin-top:.27em}
+.sub{color:var(--dim);max-width:60ch;margin:20px 0 0}
+#orbit-stage{width:100%;background:var(--navy)}
+.project{padding-block:clamp(32px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,5vw,74px);align-items:center;border-bottom:1px solid var(--border)}
+.scene{margin:0;min-width:0}.scene svg{width:100%;height:auto;display:block;background:var(--navy)}.scene figcaption{color:var(--dim);font-size:12px;margin-top:8px}
+.project h2,.chapter-title{font:600 clamp(28px,4vw,48px)/1.07 var(--serif);letter-spacing:-.035em;margin:0 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 26px;margin:18px 0}.facts div{min-width:90px}.facts dt{font-size:12px;color:var(--dim)}.facts dd{font:600 28px/1.1 var(--serif);margin:0;color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0}.links a{font-size:14px;font-weight:650}
+.story{width:min(780px,100%);margin:auto;padding-block:clamp(42px,6vw,85px) 150px}
+.card{border-top:1px solid var(--border);padding:22px clamp(12px,3vw,26px);transition:background .25s;scroll-margin-top:20px}
+.card.active{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
+.card h2{font:600 clamp(20px,3vw,27px)/1.2 var(--serif);margin:0}
+.shead{display:flex;gap:15px;align-items:baseline}.snum{color:var(--accent);font-size:13px;font-weight:700}
+.body{margin:10px 0}.narr{color:var(--dim);font:italic 17px/1.6 var(--serif);margin:12px 0 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-alt);color:var(--dim)}
+.pill.pos{background:var(--accent-soft);color:var(--accent)}.card.active .pill.pos{background:var(--surface)}
+#player{position:fixed;inset:auto 0 0;background:var(--surface);border-top:1px solid var(--border);z-index:9}
+.pwrap{max-width:780px;padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+.prow{display:flex;gap:10px;align-items:center}
+#playBtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:650;cursor:pointer}
+#ptime,.phint{font-size:12px;color:var(--dim)}#ptime{white-space:nowrap}.phint{margin-top:4px}
+.console-glow{animation:console-glow 4s ease-in-out infinite alternate}.signal{stroke-dasharray:5 15;animation:signal 6s linear infinite}
+@keyframes console-glow{from{opacity:.52}to{opacity:1}}
+@keyframes signal{to{stroke-dashoffset:-80}}
+@media(max-width:680px){.project{grid-template-columns:minmax(0,1fr)}.counts{font-size:10px}.subtitle{font-size:.62em}}
+@media(prefers-reduced-motion:reduce){.console-glow,.signal{animation:none}.card{transition:none}}
+</style></head><body data-audio-ready="true">
+<header><div class="hwrap">
+  <div class="wordmark"><a href="../">HackWing</a><span>Showcase</span></div>
+  <div class="counts">01 / New Atlantis</div>
+</div></header>
+<main>
+  <div class="shell intro">
+    <p class="kicker">Hackathon gallery / FrontierSwarms</p>
+    <h1>New Atlantis<span class="subtitle">We lost the fleet and nearly doubled our value</span></h1>
+    <p class="sub">Three people, Claude agents, and one Mac mini running a space company at the FrontierSwarms hackathon.</p>
+  </div>
+  <div id="orbit-stage"></div><script defer src="../orbit.js?v=a0087ecaa21a"></script>
+  <div class="shell">
+    <section class="project" aria-labelledby="project-title">
+      <figure class="scene">
+        <svg viewBox="0 0 720 460" role="img" aria-labelledby="scene-title scene-description" xmlns="http://www.w3.org/2000/svg">
+          <title id="scene-title">Hackers at mission control</title>
+          <desc id="scene-description">Three illustrated hackers work at glowing consoles under a window overlooking a planet and its orbital paths.</desc>
+          <defs>
+            <linearGradient id="window" x2="0%" y2="100%"><stop stop-color="#111e31"/><stop offset="1" stop-color="#224057"/></linearGradient>
+            <linearGradient id="planet" x2="25%" y2="100%"><stop stop-color="#7bb3a3"/><stop offset="1" stop-color="#265c61"/></linearGradient>
+            <pattern id="floor" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h40M0 0v28" stroke="#294052" fill="none"/></pattern>
+            <g id="monitor">
+              <rect width="116" height="72" rx="5" fill="#0c1727" stroke="#71968c" stroke-width="2"/>
+              <rect x="7" y="7" width="102" height="54" rx="2" fill="#204449"/>
+              <path d="M12 20h92M12 34h92M12 48h92M28 12v44m18-44v44m18-44v44m18-44v44" stroke="#3a6465" fill="none"/>
+              <path class="console-glow" d="m13 46 15-7 14 4 19-21 14 8 12-13 15 5" fill="none" stroke="#a1e0b8" stroke-width="2"/>
+              <path d="M52 73v9H40m24-9v9h12" stroke="#71968c" stroke-width="3" fill="none"/>
+            </g>
+          </defs>
+          <path fill="#15263a" d="M0 0h720v460H0z"/>
+          <rect x="29" y="29" width="662" height="255" rx="12" fill="#0d1828" stroke="#45606b" stroke-width="3"/>
+          <svg x="43" y="43" width="634" height="227" viewBox="0 0 634 227" overflow="hidden">
+            <path fill="url(#window)" d="M0 0h634v227H0z"/>
+            <path d="M41 59h1m42 27h1m21-54h1m66 67h1m33-44h1m58-24h1m57 39h1m102-42h1m31 26h1m85-17h1m55 66h1M51 137h1m186-21h1m331-41h1" stroke="#f9dca0" stroke-linecap="round" stroke-width="3"/>
+            <circle cx="490" cy="59" r="18" fill="#e4ca9c"/>
+            <path d="M477 48q10 13 29 15m-30-5q9 12 24 15" stroke="#ae986f" fill="none"/>
+            <circle cx="393" cy="256" r="151" fill="url(#planet)" stroke="#a8cdaf" stroke-width="3"/>
+            <path d="M259 187q53-12 72 8t56-4 70-15 62 15M251 209q50-9 77 11t67-4 68-13 67 15M311 144q26-8 49 5t61-10 49-10" fill="none" stroke="#a8cdaf" stroke-opacity=".48" stroke-width="7"/>
+            <ellipse cx="393" cy="218" rx="222" ry="52" transform="rotate(-19 393 218)" fill="none" stroke="#91c7b5" opacity=".7"/>
+            <ellipse class="signal" cx="393" cy="218" rx="222" ry="52" transform="rotate(-19 393 218)" fill="none" stroke="#f3d295" stroke-width="2"/>
+          </svg>
+          <path d="M179 32v250m360-250v250" stroke="#15263a" stroke-width="12"/>
+          <path d="M0 324h720v136H0z" fill="url(#floor)"/>
+          <path d="M24 323h672l-26 41H49z" fill="#547a79" stroke="#91aaa0" stroke-width="2"/>
+          <path d="M49 364h621v19H49z" fill="#203544"/>
+          <use href="#monitor" x="55" y="245"/><use href="#monitor" x="286" y="231"/><use href="#monitor" x="530" y="245"/>
+          <path d="M80 337h98m107 2h119m117 0h103" stroke="#182e3b" stroke-width="5" stroke-dasharray="7 3"/>
+          <g stroke="#111e30" stroke-width="3" stroke-linejoin="round">
+            <path d="M128 422v-60q0-23 27-34l29-4q26 5 33 38l9 60z" fill="#b16f52"/>
+            <path d="M162 319v16q12 13 26-1v-23" fill="#b97b5c"/>
+            <path d="M149 276q24-27 49 0l4 22-10 5q0 19-16 21-19 0-26-24z" fill="#c6906c"/>
+            <path d="M149 302q-19-7-13-28 8-24 35-22 26 0 28 25-17 6-34-4l-8 25z" fill="#252a31"/>
+            <path d="m157 366 23 20 38-35" fill="none" stroke="#d69b71" stroke-width="14" stroke-linecap="round"/>
+            <path d="m216 349 14-10 8 3" fill="none" stroke="#c6906c" stroke-width="8" stroke-linecap="round"/>
+            <path d="M323 429l8-63q5-28 29-37l34-2q27 13 33 44l8 58z" fill="#4c827e"/>
+            <path d="M366 313v23q13 14 28-1v-22" fill="#9f614c"/>
+            <path d="M354 276q22-24 50 0l-1 28q-5 21-24 21-19-2-25-23z" fill="#a86951"/>
+            <path d="M351 301q-17-13-9-27-2-13 13-16 8-13 20-7 13-8 23 2 14 1 17 15 7 15-8 29l-4-17q-30 2-42-9z" fill="#211f28"/>
+            <path d="m350 364-22 13-28-31m106 18 20 9 22-32" fill="none" stroke="#6b9b8d" stroke-width="13" stroke-linecap="round"/>
+            <path d="m299 346-10-9m160 4 10-7" stroke="#a86951" stroke-width="8" stroke-linecap="round"/>
+            <path d="M486 429l9-63q5-24 32-36l32 3q28 11 35 42l8 54z" fill="#d1af78"/>
+            <path d="M529 311v27q14 11 26-2v-27" fill="#c78265"/>
+            <path d="M519 278q20-25 45-2l4 24-9 3q-4 20-20 20-19-3-22-23z" fill="#d79576"/>
+            <path d="M521 304q-23-7-15-30-2-21 24-23 24-8 35 21-11 10-30 3-3 19-14 29z" fill="#493435"/>
+            <path d="m514 366-21 16-28-32" fill="none" stroke="#e1c394" stroke-width="14" stroke-linecap="round"/>
+            <path d="m465 350-13-9-7 2" fill="none" stroke="#d79576" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <path d="M128 460v-49q0-15 15-15h58q15 0 15 15v49m115 0v-46q0-15 15-15h65q15 0 15 15v46m67 0v-42q0-15 15-15h68q15 0 15 15v42" fill="#192d3f" stroke="#567179" stroke-width="3"/>
+        </svg>
+        <figcaption>Illustration of a hackathon mission control room.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Verified at FrontierSwarms · Dec 12, 2026</p>
+        <h2 id="project-title">A space company built at a hackathon</h2>
+        <dl class="facts">
+          <div><dt>Final placement</dt><dd>6 / 128</dd></div>
+          <div><dt>Net enterprise value</dt><dd>$56.57M</dd></div>
+          <div><dt>Final debt</dt><dd>$0</dd></div>
+        </dl>
+        <nav class="links" aria-label="Project evidence"><a href="https://new-atlantis-space.github.io/new-atlantis-space-race/">Team story site ↗</a><a href="https://new-atlantis-space.github.io/new-atlantis-space-race/replay.html">Match replay ↗</a><a href="https://www.youtube.com/watch?v=4d4Lpby_KzQ">60s demo video ↗</a><a href="https://github.com/New-Atlantis-Space/new-atlantis-space-race">Code ↗</a></nav>
+      </div>
+    </section>
+    <div class="story">
+      <h2 class="chapter-title">The New Atlantis story</h2>
+<section class="card sec" id="sec0" data-start="0.0">
+<div class="shead"><span class="snum">01</span><h2>One universe, 128 teams</h2></div>
+<p class="body">At FrontierSwarms, every team ran a company in Space Race, a shared physics simulation by Durable Intelligence. The business was launching rockets, building orbital stations, and selling computing and power to Earth.</p>
+<div class="pills"><span class="pill pos">128 teams in one simulated world</span></div>
+<p class="narr">“We had to build software that could run a space company on its own. And we were sharing the same simulated universe with over a hundred other companies. Rockets could fail, debris could destroy stations, and our score came down to one thing: what our company was worth when the match ended.”</p>
+</section>
+<section class="card sec" id="sec1" data-start="17.4">
+<div class="shead"><span class="snum">02</span><h2>People steer. Agents build. One machine acts.</h2></div>
+<p class="body">Fadi ran the live controller, Ben led strategy and story, and Domi handled physics and telemetry. A single process sent orders, preventing duplicates even through a server rollback.</p>
+<div class="pills"><span class="pill pos">4,633 orders, each logged with a reason</span></div>
+<p class="narr">“We set the goals and the limits. Claude agents wrote the software. Every order went through one Mac mini, and we wrote down why before sending it. We also made a distinction that really mattered: an accepted order wasn't a completed order. We waited for the receipt.”</p>
+</section>
+<section class="card sec" id="sec2" data-start="34.56">
+<div class="shead"><span class="snum">03</span><h2>The minute we lost 205 stations</h2></div>
+<p class="body">Concentrating the fleet in one orbit fed a Kessler cascade. The 2:34 PM presentation became the story of a $29.8 million peak and the crash that followed.</p>
+<div class="pills"><span class="pill pos">205 stations lost in the chain reaction</span></div>
+<p class="narr">“We'd reached second place, with a company worth twenty-nine point eight million dollars. But we'd put everything in one orbit. At two thirty-three, a chain reaction of debris destroyed our fleet. We lost two hundred and five stations. A minute later, we were giving our presentation.”</p>
+</section>
+<section class="card sec" id="sec3" data-start="53.36">
+<div class="shead"><span class="snum">04</span><h2>Eight minutes to turn a loss into a rule</h2></div>
+<p class="body">The shelter rule was ready by 2:41 PM. Seven minutes later, the rebuild began in clean orbits, including lunar EML-1 and EML-4.</p>
+<div class="pills"><span class="pill pos">8 minutes from crash to tested shelter rule</span></div>
+<p class="narr">“Eight minutes after the crash, we'd written and tested the rule that would have saved our fleet. When debris rises, pack the stations into protected kits. Then, at two forty-eight, we started over somewhere clean. This time, we spread the rebuild across four orbits with almost no debris.”</p>
+</section>
+<section class="card sec" id="sec4" data-start="71.88">
+<div class="shead"><span class="snum">05</span><h2>Nearly twice our old peak</h2></div>
+<p class="body">New Atlantis closed the match at 6:03 PM with $56.57 million in net enterprise value. The team would keep the single writer and receipt checks, while making debris conditions a requirement for launch.</p>
+<div class="pills"><span class="pill pos">$56.57M final net enterprise value</span></div>
+<p class="narr">“We finished sixth out of a hundred and twenty-eight teams, worth fifty-six point five seven million dollars, with no debt. We didn't make the finals. But we'd nearly doubled our pre-crash peak. Our operating rules held up. Our first strategy didn't. Next time, we'll spread the fleet and insure every build.”</p>
+</section>
+
+<div class="card"><h2>The brief, and what it could not check</h2>
+<p class="body">Astra read the event page, the profile, the approval status and four frames from a previous event montage for the Physical AI Hack brief. The sample shows teamwork around laptops. It includes no audio, and what it could not check stays unconfirmed.</p>
+<div class="pills"><span class="pill pos">8/10 · Human-machine interaction</span><span class="pill">brief v2 · video frames sampled</span><span class="pill">Team 2-4 via Discord, link unpublished (solo)</span><span class="pill">Hardware/simulation tools unlisted; physical-AI experience not established in profile</span><span class="pill">Judging rubric unpublished; venue unpublished</span></div>
+</div>
+
+<div class="card"><h2>How this page was made</h2>
+<p class="body">HackWing packaged the team's public artifacts — story site, match replay, demo video, code repo — and GPT-6.3 Astra read them to write this narration. The team deploys its own work; HackWing indexes it, verifies it against the event record, and adds the narrated layer. Video generation is expensive; a narrated page that scrolls with the story is not.</p>
+<div class="pills"><span class="pill pos">Astra script · story and event facts</span><span class="pill">Artifacts stay on the team's own deployment</span></div></div>
+    </div>
+  </div>
+</main>
+<div id="player" hidden><div class="pwrap"><div class="prow">
+<button id="playBtn" type="button">Play narration</button>
+<progress value="0" max="1" style="accent-color:var(--accent);flex:1;min-width:20px"></progress>
+<span id="ptime"></span></div><div class="phint">TTS narration · Scroll to pause.</div></div></div>
+<audio id="audio" data-src="../showcase/narration.mp3?v=5f7cb733a103" preload="none"></audio>
+<script src="../player.js?v=2ae7c57f7478" defer></script>
+</body></html>

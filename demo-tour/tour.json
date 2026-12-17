@@ -1,0 +1,38 @@
+{
+  "title": "HackWing in 33 seconds",
+  "audio": "hackwing-tour.mp3",
+  "duration": 33.29,
+  "section_starts": [
+    0.0,
+    5.63,
+    13.23,
+    24.09
+  ],
+  "sections": [
+    {
+      "id": "hook",
+      "heading": "Overview",
+      "narration": "HackWing is your agentic hackathon co-pilot. You build, your agent handles the rest.",
+      "duration": 5.63
+    },
+    {
+      "id": "before",
+      "heading": "Get in",
+      "narration": "It finds hackathons that fit you, registers you, and watches approval, so you never miss the room, the Discord, or the deadline.",
+      "duration": 7.6
+    },
+    {
+      "id": "prep",
+      "heading": "Build",
+      "narration": "Before demo day, GPT-6.3 Astra reads the event page, its video frames, and the rules, then briefs you on fit, gaps, team needs, and what to build first.",
+      "duration": 10.86
+    },
+    {
+      "id": "after",
+      "heading": "Showcase",
+      "narration": "During the event, HackWing tracks changes that matter. Afterward, it turns your repo, demo, and story into a verified, narrated showcase.",
+      "duration": 9.2
+    }
+  ],
+  "interaction": "Audio drives highlight/auto-scroll; manual scroll pauses audio and shows Resume; clicking a step seeks to it."
+}
