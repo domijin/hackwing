@@ -71,7 +71,7 @@ body[data-audio-ready=true] .feature-card{cursor:pointer}
 details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
 #agents{display:grid;grid-template-columns:1fr 1fr;gap:22px}#join{scroll-margin-top:14px}
 input[type=email]{display:block;background:var(--bg);color:var(--text);width:100%;border:1px solid var(--dim);padding:11px;border-radius:4px;font:inherit;margin:8px 0 12px}
-.hint,.waitlist-status,footer{color:var(--dim);font-size:13px;margin-top:10px}.waitlist-status:empty{margin:0}
+footer{color:var(--dim);font-size:13px;margin-top:10px}
 footer{padding:20px 0 96px;border-top:1px solid var(--line)}
 #player{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:12px;z-index:5}
 .controls{max-width:960px;display:flex;align-items:center;gap:12px;margin:auto}
@@ -85,7 +85,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <header><div class="wrap">
 <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19C9 10 4 13 2 5c5 1 8 3 10 7 2-4 5-6 10-7-2 8-7 5-10 14Z"/><path d="M12 12v7"/></svg>HackWing <small>by MeetWing</small></div>
 <nav aria-label="Main"><a href="#tour">Tour</a><a href="#proof">Intel</a><a class="gallery-nav" href="./showcase/">Showcase ↗</a><a href="#agents">Access</a></nav>
-<a class="cta" href="#join">Join waitlist</a>
+<a class="cta" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a>
 </div></header>
 <main>
 <div class="hero">
@@ -93,7 +93,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <p class="eyebrow">For repeat hackathon builders</p>
 <h1>Your agentic <em>hackathon</em> co-pilot.</h1>
 <p class="lead">Arrive ahead of the game. Leave with proof. See a real approval, a prep brief, and a narrated team showcase.</p>
-<div class="actions"><a class="cta" id="tour-start" href="#tour">Take the tour</a><a class="cta secondary" href="#join">Join waitlist</a></div>
+<div class="actions"><a class="cta" id="tour-start" href="#tour">Take the tour</a><a class="cta secondary" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a></div>
 <div class="pills"><span class="pill">Physical AI Hack approved</span><span class="pill">Astra fit 8/10</span><span class="pill">New Atlantis #6/128</span></div>
 </div>
 <figure class="workbench" data-stage="0" data-stage-map="0,0,1,2" data-captions="The team watches for approval.|Astra flags prep gaps.|The team shares its demo and results.">
@@ -200,7 +200,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 </svg>
 </a>
 <section id="tour" aria-labelledby="journey-title">
-<p class="muted">The tour describes the maker’s demo. General access is by waitlist.</p>
+<p class="muted">The tour follows the maker’s hackathon.</p>
 <h2 id="journey-title">From kickoff to showcase</h2>
 <article class="step" data-start="0.0"><h3>Overview</h3></article>
 <div class="cards">
@@ -250,16 +250,8 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <details><summary>What stays in your hands</summary>
 <ul><li>You confirm every registration.</li><li>Unknowns stay unconfirmed.</li><li>Your team hosts its work.</li></ul></details>
 </section>
-<section id="agents"><div><h2>HackWing access</h2><p>Explore the public demo now. Join the waitlist for updates and MCP access.</p></div>
-<form class="card waitlist" id="join" action="https://meetwing.app/waitlist" method="post">
-<label for="waitlist-email">Email</label>
-<input id="waitlist-email" name="contact" type="email" autocomplete="email" maxlength="254" required>
-<input name="src" type="hidden" value="hackwing">
-<div hidden><input name="website" type="text" autocomplete="off" tabindex="-1" aria-label="Leave this field empty"></div>
-<button class="cta" type="submit">Join the waitlist</button>
-<p class="hint">Emails only about HackWing. MeetWing handles confirmation.</p>
-<p class="waitlist-status" id="waitlist-status" role="status"></p>
-</form>
+<section id="agents"><div><h2>Connect to HackWing</h2><p>Connect through MeetWing to track a hackathon and request an Intel brief.</p></div>
+<a class="cta" id="join" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a>
 </section>
 <footer>Real examples from the maker’s hackathons.</footer>
 </main>
