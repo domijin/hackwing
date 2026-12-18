@@ -69,8 +69,18 @@ body[data-audio-ready=true] .feature-card{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.tour-dock,.tour-dock[data-visible]{transition:none;transform:none}}
 .proof{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:8px 0}
 details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
-#agents{display:grid;grid-template-columns:1fr 1fr;gap:22px}#join{scroll-margin-top:14px}
-input[type=email]{display:block;background:var(--bg);color:var(--text);width:100%;border:1px solid var(--dim);padding:11px;border-radius:4px;font:inherit;margin:8px 0 12px}
+#agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+#agents,#chatgpt-setup{scroll-margin-top:16px}
+.connect-intro .cta{margin-top:16px}
+.chatgpt-card{padding:clamp(16px,3vw,28px)}
+.chatgpt-card>p,.chatgpt-card li+li{margin-top:10px}
+.chatgpt-card ol{padding-left:1.25rem;margin:14px 0}
+.chatgpt-card label{display:block;font-size:14px;font-weight:600;margin-top:16px}
+.copy-row{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:6px}
+.copy-row input{flex:1 1 15rem;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--dim);border-radius:4px;padding:10px;font:13px/1.4 var(--mono)}
+.copy-row button[hidden]{display:none}
+.copy-status,.chatgpt-card .setup-help{font-size:14px;color:var(--dim)}
+.copy-status:empty{display:none}
 footer{color:var(--dim);font-size:13px;margin-top:10px}
 footer{padding:20px 0 96px;border-top:1px solid var(--line)}
 #player{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:12px;z-index:5}
@@ -85,7 +95,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <header><div class="wrap">
 <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19C9 10 4 13 2 5c5 1 8 3 10 7 2-4 5-6 10-7-2 8-7 5-10 14Z"/><path d="M12 12v7"/></svg>HackWing <small>by MeetWing</small></div>
 <nav aria-label="Main"><a href="#tour">Tour</a><a href="#proof">Intel</a><a class="gallery-nav" href="./showcase/">Showcase ↗</a><a href="#agents">Access</a></nav>
-<a class="cta" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a>
+<a class="cta" href="#agents">Connect your agent</a>
 </div></header>
 <main>
 <div class="hero">
@@ -93,7 +103,7 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <p class="eyebrow">For repeat hackathon builders</p>
 <h1>Your agentic <em>hackathon</em> co-pilot.</h1>
 <p class="lead">Arrive ahead of the game. Leave with proof. See a real approval, a prep brief, and a narrated team showcase.</p>
-<div class="actions"><a class="cta" id="tour-start" href="#tour">Take the tour</a><a class="cta secondary" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a></div>
+<div class="actions"><a class="cta" id="tour-start" href="#tour">Take the tour</a><a class="cta secondary" href="#agents">Connect your agent</a></div>
 <div class="pills"><span class="pill">Physical AI Hack approved</span><span class="pill">Astra fit 8/10</span><span class="pill">New Atlantis #6/128</span></div>
 </div>
 <figure class="workbench" data-stage="0" data-stage-map="0,0,1,2" data-captions="The team watches for approval.|Astra flags prep gaps.|The team shares its demo and results.">
@@ -250,8 +260,27 @@ progress{accent-color:var(--accent);min-width:32px;flex:1}#ptime{font-size:12px}
 <details><summary>What stays in your hands</summary>
 <ul><li>You confirm every registration.</li><li>Unknowns stay unconfirmed.</li><li>Your team hosts its work.</li></ul></details>
 </section>
-<section id="agents"><div><h2>Connect to HackWing</h2><p>Connect through MeetWing to track a hackathon and request an Intel brief.</p></div>
-<a class="cta" id="join" href="https://meetwing.app/connect?src=hackwing">Connect your agent</a>
+<section id="agents">
+<div class="connect-intro">
+<h2>Connect to HackWing</h2>
+<p>Track a hackathon and request an Intel brief through MeetWing. One approval connects your agent. No invitation needed.</p>
+<a class="cta secondary" id="join" href="https://meetwing.app/connect?src=hackwing">Use another agent</a>
+</div>
+<article class="card chatgpt-card" id="chatgpt-setup" aria-labelledby="chatgpt-setup-title">
+<h3 id="chatgpt-setup-title">Connect with ChatGPT</h3>
+<ol>
+<li>In <a href="https://chatgpt.com/">ChatGPT on the web</a>, open <strong>Plugins</strong>, select <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+<li>Name it <strong>HackWing</strong>, paste the URL below, choose <strong>OAuth</strong>, and approve the connection when prompted.</li>
+<li>Select <strong>HackWing</strong> in a chat and ask for a brief using an event link. To look up a Luma event, add the official <strong>Luma</strong> app to the same chat.</li>
+</ol>
+<label for="chatgpt-mcp-url">HackWing MCP server URL</label>
+<div class="copy-row">
+<input id="chatgpt-mcp-url" type="url" value="https://meetwing.app/mcp" readonly spellcheck="false">
+<button id="copy-mcp-url" class="cta secondary" type="button" hidden>Copy URL</button>
+</div>
+<p class="copy-status" id="copy-mcp-status" role="status"></p>
+<p class="setup-help">If your workspace shows <strong>Settings → Apps → Create</strong>, use that instead. Custom server setup depends on your plan and workspace permissions. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup help</a></p>
+</article>
 </section>
 <footer>Real examples from the maker’s hackathons.</footer>
 </main>
@@ -344,5 +373,20 @@ function showBrief() {
 }
 window.addEventListener("hashchange", showBrief);
 showBrief();
+
+const mcpUrl = document.getElementById("chatgpt-mcp-url");
+const copyMcp = document.getElementById("copy-mcp-url");
+const copyStatus = document.getElementById("copy-mcp-status");
+copyMcp.hidden = false;
+copyMcp.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(mcpUrl.value);
+    copyStatus.textContent = "URL copied.";
+  } catch {
+    mcpUrl.focus();
+    mcpUrl.select();
+    copyStatus.textContent = "URL selected. Copy it to continue.";
+  }
+});
 </script>
 </body></html>
