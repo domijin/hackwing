@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  --paper:#faf6eb; --surface:#fffdf6; --ink:#18251f; --muted:#4d5c54;
+  --line:#d4dcd2; --accent:#136756; --wash:#edf6ed;
+  font: 16px/1.57 "Geist", system-ui, sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#141d19; --surface:#1e2a23; --ink:#f7f2e7; --muted:#c3cec5;
+    --line:#435449; --accent:#ade9d3; --wash:#23382d;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper) }
+header, main { width:min(100% - 32px, 880px); margin-inline:auto }
+header { display:flex; gap:16px; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--line) }
+main { padding:clamp(30px, 6vw, 68px) 0 48px }
+a { color:var(--accent); text-underline-offset:.2em }
+h1, h2 { font-family:Georgia,serif; font-weight:400; line-height:1.08 }
+h1 { font-size:clamp(2.75rem, 8vw, 5.6rem); letter-spacing:-.04em; margin:0 0 12px }
+h2 { font-size:clamp(1.55rem, 3.5vw, 2.35rem); margin:0 0 12px }
+p { margin:0 0 .65em }
+.eyebrow { color:var(--accent); font-weight:650 }
+.meta, .evidence, dd { color:var(--muted) }
+.summary { border-left:3px solid var(--accent); background:var(--wash); padding:18px clamp(14px, 4vw, 30px); margin:22px 0 }
+.summary p { font-size:clamp(1rem, 2.3vw, 1.25rem); max-width:62ch }
+.summary p:last-child, .evidence p:last-child { margin-bottom:0 }
+dl { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin:0 }
+dl > div, .panel { padding:clamp(14px, 3vw, 23px); border:1px solid var(--line); border-radius:8px; background:var(--surface) }
+dt { font-weight:650 }
+dd { margin:4px 0 0 }
+.panel { margin:14px 0 }
+ul, ol { padding-left:1.3em; margin:0 }
+li + li { margin-top:.55em }
+@media (max-width:580px) { dl { grid-template-columns:1fr } }
